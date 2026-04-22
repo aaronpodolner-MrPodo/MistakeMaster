@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AP Physics 1 — Unit 1 Diagnostic</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.0/katex.min.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.0/katex.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.0/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {
+            delimiters: [
+              {left: '$$', right: '$$', display: true},
+              {left: '$', right: '$', display: false}
+            ],
+            throwOnError: false
+          });"></script>
+  <style>
+:root {
+  --paper: #faf6ee;
+  --ink: #2a2824;
+  --muted: #6b6760;
+  --rule: #d9d2c2;
+  --chip-bg: #e8e2d4;
+  --chip-ink: #4a4640;
+  --correct: #3f6b3f;
+  --accent: #8a6b3a;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--paper); color: var(--ink); margin: 0; }
+body {
+  font-family: "Iowan Old Style", "Charter", "Source Serif Pro", "Georgia", serif;
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 72ch; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+
+header.doc-head {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+.doc-eyebrow {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.4rem;
+}
+.doc-title {
+  font-size: 2.1rem;
+  font-weight: 600;
+  margin: 0 0 0.3rem;
+  letter-spacing: -0.01em;
+}
+.doc-subtitle { color: var(--muted); font-style: italic; margin: 0; }
+
+h2.section-title {
+  font-size: 1.45rem;
+  font-weight: 600;
+  margin: 3.5rem 0 0.25rem;
+  letter-spacing: -0.005em;
+}
+.section-subtitle { color: var(--muted); font-style: italic; margin: 0 0 1.8rem; }
+
+.toc { border-collapse: collapse; width: 100%; margin-bottom: 1rem; }
+.toc td { padding: 0.55rem 0; border-bottom: 1px dotted var(--rule); vertical-align: baseline; }
+.toc td:last-child { text-align: right; color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; }
+.toc a:hover { border-bottom-color: var(--accent); }
+.toc-missing td { color: #b3a890; }
+.missing { font-style: italic; }
+
+.item {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 0.5rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--rule);
+}
+.item:first-child { border-top: none; padding-top: 0.75rem; }
+.item-number {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  font-size: 0.78rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  padding-top: 0.25rem;
+}
+.stem { margin: 0 0 1rem; }
+
+ol.choices { list-style: none; padding: 0; margin: 0 0 1.1rem; }
+li.choice {
+  display: grid;
+  grid-template-columns: 1.2rem 1.5rem 1fr auto;
+  align-items: baseline;
+  column-gap: 0.4rem;
+  padding: 0.28rem 0;
+}
+li.choice .mark {
+  width: 1rem;
+  color: var(--correct);
+  font-weight: 600;
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+}
+li.choice .letter {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+li.choice.is-correct .choice-text { color: var(--ink); }
+li.choice.is-correct .letter { color: var(--correct); }
+.choice-text { }
+.chip {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  background: var(--chip-bg);
+  color: var(--chip-ink);
+  padding: 0.1rem 0.45rem;
+  border-radius: 2px;
+  margin-left: 0.75rem;
+  white-space: nowrap;
+  align-self: center;
+}
+
+.explanation {
+  margin-top: 0.25rem;
+  padding: 0.9rem 1.1rem;
+  background: #f3eddf;
+  border-left: 2px solid var(--accent);
+}
+.explanation p { margin: 0; }
+.explanation-label {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+
+.katex { font-size: 1.0em; }
+.katex-display { margin: 0.9em 0; }
+
+footer.doc-foot {
+  margin-top: 5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-style: italic;
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="doc-head">
+      <p class="doc-eyebrow">AP Physics 1 · Unit 1 · Kinematics</p>
+      <h1 class="doc-title">Unit 1 Diagnostic</h1>
+      <p class="doc-subtitle">Misconception-coded items for diagnosis and remediation.</p>
+    </header>
+
+    <section id="contents">
+      <h2 class="section-title">Contents</h2>
+      <p class="section-subtitle">20 items across 1 topic diagnostic and 1 supplementary practice set.</p>
+      <table class="toc"><tbody><tr class="toc-present"><td><a href="#topic-1_1">Topic 1.1 — Scalars and Vectors</a></td><td>10 items</td></tr>
+<tr class="toc-missing"><td>Topic 1.2 — Displacement, Velocity, and Acceleration</td><td><span class="missing">not yet uploaded</span></td></tr>
+<tr class="toc-missing"><td>Topic 1.3 — Representing Motion</td><td><span class="missing">not yet uploaded</span></td></tr>
+<tr class="toc-missing"><td>Topic 1.4 — Reference Frames and Relative Motion</td><td><span class="missing">not yet uploaded</span></td></tr>
+<tr class="toc-missing"><td>Topic 1.5 — Motion in Two Dimensions</td><td><span class="missing">not yet uploaded</span></td></tr>
+<tr class="toc-present"><td><a href="#practice-PH1">PH1 — Scalar/Vector Category Error practice set</a></td><td>10 items</td></tr></tbody></table>
+    </section>
+
+    
+    <section id="topic-1_1" class="topic">
+      <h2 class="section-title">Topic 1.1 — Scalars and Vectors</h2>
+      
+      <div class="items">
+        
+    <article class="item">
+      <div class="item-number">Q1</div>
+      <div class="item-body">
+        <p class="stem">Which statement most accurately describes the structural difference between scalar and vector quantities?</p>
+        <ol class="choices">
+          <li class="choice is-correct"><span class="mark">✓</span><span class="letter">A.</span><span class="choice-text">A scalar has magnitude only; a vector has both magnitude and direction.</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">B.</span><span class="choice-text">A vector requires a direction; a scalar requires a direction and a sign.</span><span class="chip" title="Scalar/Vector Category Error">PH1</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">C.</span><span class="choice-text">Speed and velocity are different names for the same quantity used in different contexts.</span><span class="chip" title="Speed ↔ Velocity Conflation">PH3</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">D.</span><span class="choice-text">A scalar is a numerical value; a vector is the arrow drawn to represent that value.</span><span class="chip" title="Vector Representation Error">PH8</span></li>
+        </ol>
+        <div class="explanation">
+          <div class="explanation-label">Explanation</div>
+          <p>Scalars are described by magnitude alone; vectors require both magnitude and direction. A negative sign does not make a quantity a vector — temperature can be negative without being a vector. Speed and velocity are not interchangeable: $\text{speed} = |\vec{v}|$. A vector exists as a physical quantity independent of any arrow drawn to represent it.</p>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="item">
+      <div class="item-number">Q2</div>
+      <div class="item-body">
+        <p class="stem">Consider four physical quantities: mass, position, distance, and acceleration. Which group correctly identifies all the vector quantities in this list?</p>
+        <ol class="choices">
+          <li class="choice is-correct"><span class="mark">✓</span><span class="letter">A.</span><span class="choice-text">Position and acceleration only.</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">B.</span><span class="choice-text">Position and distance only.</span><span class="chip" title="Distance ↔ Displacement Conflation">PH2</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">C.</span><span class="choice-text">Mass, position, and acceleration.</span><span class="chip" title="Scalar/Vector Category Error">PH1</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">D.</span><span class="choice-text">None can be classified without arrows being drawn first.</span><span class="chip" title="Vector Representation Error">PH8</span></li>
+        </ol>
+        <div class="explanation">
+          <div class="explanation-label">Explanation</div>
+          <p>Position (location relative to a reference, with direction) and acceleration (rate of change of velocity, with direction) are vectors. Mass is a scalar — kilograms with no direction. Distance is the scalar partner of displacement: total path length without direction. Vector status is a property of the quantity itself, not of whether an arrow has been drawn.</p>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="item">
+      <div class="item-number">Q3</div>
+      <div class="item-body">
+        <p class="stem">A velocity of $4$ m/s east is drawn to scale as an arrow $2$ cm long, pointing right. Using the same scale, how should an arrow representing a velocity of $10$ m/s east be drawn?</p>
+        <ol class="choices">
+          <li class="choice is-correct"><span class="mark">✓</span><span class="letter">A.</span><span class="choice-text">$5$ cm long, pointing right.</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">B.</span><span class="choice-text">$2$ cm long, pointing right, but labeled "$10$ m/s."</span><span class="chip" title="Vector Representation Error">PH8</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">C.</span><span class="choice-text">$10$ cm long, pointing right.</span><span class="chip" title="Vector Representation Error">PH8</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">D.</span><span class="choice-text">$5$ cm long, but the direction does not matter since only the magnitude has changed.</span><span class="chip" title="Scalar/Vector Category Error">PH1</span></li>
+        </ol>
+        <div class="explanation">
+          <div class="explanation-label">Explanation</div>
+          <p>When vectors are drawn to scale, arrow length is proportional to magnitude. The given scale is $2$ cm per $4$ m/s, or $\dfrac{1 \text{ cm}}{2 \text{ m/s}}$. A velocity of $10$ m/s requires an arrow of length $$\ell = (10 \text{ m/s}) \times \dfrac{1 \text{ cm}}{2 \text{ m/s}} = 5 \text{ cm}$$ pointing in the same direction (right). The number itself is not the length, and the direction must still be drawn — direction is part of what makes the quantity a vector.</p>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="item">
+      <div class="item-number">Q4</div>
+      <div class="item-body">
+        <p class="stem">In standard physics notation, a velocity vector is denoted by which symbol?</p>
+        <ol class="choices">
+          <li class="choice is-correct"><span class="mark">✓</span><span class="letter">A.</span><span class="choice-text">$\vec{v}$</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">B.</span><span class="choice-text">$v$ — the arrow above is optional and conveys no extra information.</span><span class="chip" title="Vector Representation Error">PH8</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">C.</span><span class="choice-text">$|v|$ — the bars indicate that $v$ is a vector quantity.</span><span class="chip" title="Speed ↔ Velocity Conflation">PH3</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">D.</span><span class="choice-text">$\pm v$ — the sign is what distinguishes a vector from a scalar.</span><span class="chip" title="Scalar/Vector Category Error">PH1</span></li>
+        </ol>
+        <div class="explanation">
+          <div class="explanation-label">Explanation</div>
+          <p>By convention, a vector quantity carries an arrow above its symbol: $\vec{v}$. Dropping the arrow loses the vector designation. The bars in $|v|$ denote the magnitude of $v$, which for velocity is the speed (a scalar) — the opposite of what a vector symbol does. A sign alone does not make a quantity a vector, since scalars (e.g., temperature) can also carry signs.</p>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="item">
+      <div class="item-number">Q5</div>
+      <div class="item-body">
+        <p class="stem">A particle moves along the $x$-axis with velocity $v = -3$ m/s. What does the negative sign on $v$ indicate?</p>
+        <ol class="choices">
+          <li class="choice is-correct"><span class="mark">✓</span><span class="letter">A.</span><span class="choice-text">The particle is moving in the negative $x$-direction.</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">B.</span><span class="choice-text">The particle is slowing down.</span><span class="chip" title="Sign-as-Magnitude">PH5</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">C.</span><span class="choice-text">The particle is at rest, since speed cannot be negative.</span><span class="chip" title="Sign-as-State">PH6</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">D.</span><span class="choice-text">The particle's velocity is unphysical; only position values can carry a negative sign.</span><span class="chip" title="Speed ↔ Velocity Conflation">PH3</span></li>
+        </ol>
+        <div class="explanation">
+          <div class="explanation-label">Explanation</div>
+          <p>In one dimension, the sign of a velocity component encodes direction along the chosen axis. A negative value means the particle moves in the negative $x$-direction at speed $|\vec{v}| = 3$ m/s. The sign does not indicate magnitude (slowing requires comparing $v$ values across times) and does not indicate state of motion (the particle is moving, not at rest).</p>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="item">
+      <div class="item-number">Q6</div>
+      <div class="item-body">
+        <p class="stem">An object's position changes from $x_i = +4$ m to $x_f = -6$ m. Using $\Delta x = x_f - x_i$, what is the object's displacement?</p>
+        <ol class="choices">
+          <li class="choice"><span class="mark"></span><span class="letter">A.</span><span class="choice-text">$+10$ m, the distance between the two positions.</span><span class="chip" title="Distance ↔ Displacement Conflation">PH2</span></li>
+<li class="choice is-correct"><span class="mark">✓</span><span class="letter">B.</span><span class="choice-text">$-10$ m</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">C.</span><span class="choice-text">$-2$ m, found by adding the two positions.</span><span class="chip" title="Position ↔ Displacement Conflation">PH4</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">D.</span><span class="choice-text">$0$ m, since the object reversed direction across the origin.</span><span class="chip" title="Sign-as-State">PH6</span></li>
+        </ol>
+        <div class="explanation">
+          <div class="explanation-label">Explanation</div>
+          <p>Computing displacement directly: $$\Delta x = x_f - x_i = (-6) - (+4) = -10 \text{ m}$$ The result is negative because the net change in position is in the negative direction. Distance (the path length) and displacement (a signed vector quantity) are different — reporting only the magnitude drops the directional information. Adding positions is not the displacement formula. Reversing direction does not cancel displacement; only returning to the starting position does.</p>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="item">
+      <div class="item-number">Q7</div>
+      <div class="item-body">
+        <p class="stem">A car moves with velocity $v = -8$ m/s along a straight road. What is the car's speed?</p>
+        <ol class="choices">
+          <li class="choice is-correct"><span class="mark">✓</span><span class="letter">A.</span><span class="choice-text">$8$ m/s, since speed is the magnitude of the velocity vector.</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">B.</span><span class="choice-text">$-8$ m/s, since speed and velocity are the same quantity.</span><span class="chip" title="Speed ↔ Velocity Conflation">PH3</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">C.</span><span class="choice-text">$0$ m/s, because a negative velocity has no real speed.</span><span class="chip" title="Sign-as-State">PH6</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">D.</span><span class="choice-text">The speed depends on which direction is chosen as positive.</span><span class="chip" title="Coordinate / Sign-Convention Error">PH7</span></li>
+        </ol>
+        <div class="explanation">
+          <div class="explanation-label">Explanation</div>
+          <p>Speed is defined as the magnitude of the velocity vector: $$\text{speed} = |\vec{v}| = |-8| = 8 \text{ m/s}$$ The sign of $v$ encodes direction, not magnitude — it does not reduce or invalidate the speed. Speed is also independent of coordinate choice: flipping which direction is called positive flips $v$ but leaves $|\vec{v}|$ unchanged.</p>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="item">
+      <div class="item-number">Q8</div>
+      <div class="item-body">
+        <p class="stem">A hiker walks $40$ m east, then turns and walks $25$ m west. Taking east as the positive direction, what is the hiker's displacement?</p>
+        <ol class="choices">
+          <li class="choice is-correct"><span class="mark">✓</span><span class="letter">A.</span><span class="choice-text">$+15$ m</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">B.</span><span class="choice-text">$+65$ m, the total ground covered.</span><span class="chip" title="Distance ↔ Displacement Conflation">PH2</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">C.</span><span class="choice-text">$-15$ m, since the westward leg subtracts and the result must be negative.</span><span class="chip" title="Coordinate / Sign-Convention Error">PH7</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">D.</span><span class="choice-text">$0$ m, since the eastward and westward motion cancel out.</span><span class="chip" title="Sign-as-State">PH6</span></li>
+        </ol>
+        <div class="explanation">
+          <div class="explanation-label">Explanation</div>
+          <p>Treat each leg as a signed displacement and sum: $$\Delta x = (+40) + (-25) = +15 \text{ m}$$ The hiker ends up $15$ m east of the start. Distance (total ground covered) is $65$ m, but displacement is the net change in position — the legs do not cancel completely because their magnitudes differ.</p>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="item">
+      <div class="item-number">Q9</div>
+      <div class="item-body">
+        <p class="stem">An object moves along the $x$-axis with initial velocity $v_0 = +8$ m/s and constant acceleration $a = -2$ m/s$^2$. Using $v = v_0 + at$, what is the object's velocity at $t = 6$ s?</p>
+        <ol class="choices">
+          <li class="choice"><span class="mark"></span><span class="letter">A.</span><span class="choice-text">$+20$ m/s</span><span class="chip" title="Coordinate / Sign-Convention Error">PH7</span></li>
+<li class="choice is-correct"><span class="mark">✓</span><span class="letter">B.</span><span class="choice-text">$-4$ m/s</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">C.</span><span class="choice-text">$+4$ m/s, since the negative just means the value got smaller.</span><span class="chip" title="Sign-as-Magnitude">PH5</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">D.</span><span class="choice-text">$0$ m/s, since the negative acceleration brings the object to rest.</span><span class="chip" title="Sign-as-State">PH6</span></li>
+        </ol>
+        <div class="explanation">
+          <div class="explanation-label">Explanation</div>
+          <p>Substituting into $v = v_0 + at$: $$v = (+8) + (-2)(6) = -4 \text{ m/s}$$ The negative sign means the object is moving in the negative $x$-direction at $t = 6$ s. The acceleration first slows the object (from $+8$ m/s toward $0$, reaching rest at $t = 4$ s), then continues to act in the negative direction, reversing the motion. The negative sign on $v$ encodes direction, not a smaller magnitude.</p>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="item">
+      <div class="item-number">Q10</div>
+      <div class="item-body">
+        <p class="stem">An object on the $x$-axis moves from $x = -3$ m to $x = +5$ m, then continues moving until it reaches $x = 0$. Taking right as positive, what are the object's total distance traveled and displacement?</p>
+        <ol class="choices">
+          <li class="choice is-correct"><span class="mark">✓</span><span class="letter">A.</span><span class="choice-text">Distance $= 13$ m; displacement $= +3$ m.</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">B.</span><span class="choice-text">Distance $= 3$ m; displacement $= +13$ m.</span><span class="chip" title="Distance ↔ Displacement Conflation">PH2</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">C.</span><span class="choice-text">Distance $= 13$ m; displacement $= +5$ m.</span><span class="chip" title="Position ↔ Displacement Conflation">PH4</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">D.</span><span class="choice-text">Distance $= 13$ m; displacement $= 0$ m.</span><span class="chip" title="Sign-as-State">PH6</span></li>
+        </ol>
+        <div class="explanation">
+          <div class="explanation-label">Explanation</div>
+          <p>Distance is total path length (scalar): $$d = |+5 - (-3)| + |0 - (+5)| = 8 + 5 = 13 \text{ m}$$ Displacement is the net change in position (vector): $$\Delta x = x_f - x_i = 0 - (-3) = +3 \text{ m}$$ The two are distinct: distance accumulates over the full path, while displacement only depends on the start and end positions. The maximum position reached ($+5$ m) is not the displacement, and reversing direction does not cancel displacement unless the object returns to its starting position.</p>
+        </div>
+      </div>
+    </article>
+    
+      </div>
+    </section>
+    
+    <section id="practice-PH1" class="topic">
+      <h2 class="section-title">PH1 — Scalar/Vector Category Error</h2>
+      <p class="section-subtitle">Supplementary single-misconception practice set.</p>
+      <div class="items">
+        
+    <article class="item">
+      <div class="item-number">Q1</div>
+      <div class="item-body">
+        <p class="stem">A ball rolls east with velocity $2$ m/s. Which of the following is a vector with the same magnitude but opposite direction?</p>
+        <ol class="choices">
+          <li class="choice"><span class="mark"></span><span class="letter">A.</span><span class="choice-text">$2$ m/s north</span></li>
+<li class="choice is-correct"><span class="mark">✓</span><span class="letter">B.</span><span class="choice-text">$2$ m/s west</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">C.</span><span class="choice-text">$-2$ m/s east</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">D.</span><span class="choice-text">Speed of $2$ m/s</span></li>
+        </ol>
+        <div class="explanation">
+          <div class="explanation-label">Explanation</div>
+          <p>A vector needs both magnitude and direction. $2$ m/s west has the same magnitude ($2$ m/s) and opposite direction to east. North is perpendicular, not opposite. '$-2$ m/s east' mixes a sign and a direction word as if they were independent — a vector is specified by one direction, not both at once. 'Speed of $2$ m/s' is a scalar; it has no direction at all.</p>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="item">
+      <div class="item-number">Q2</div>
+      <div class="item-body">
+        <p class="stem">A runner completes one full lap around a $400$ m circular track and returns to the starting point. Which statement correctly describes the runner's motion?</p>
+        <ol class="choices">
+          <li class="choice"><span class="mark"></span><span class="letter">A.</span><span class="choice-text">Distance and displacement are both $400$ m.</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">B.</span><span class="choice-text">Distance and displacement are both $0$ m.</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">C.</span><span class="choice-text">Displacement is $400$ m because the runner covered that much ground.</span></li>
+<li class="choice is-correct"><span class="mark">✓</span><span class="letter">D.</span><span class="choice-text">Distance is $400$ m; displacement is $0$ m.</span></li>
+        </ol>
+        <div class="explanation">
+          <div class="explanation-label">Explanation</div>
+          <p>Distance is the total path length — a scalar — so the runner's distance is $400$ m. Displacement is the net change in position — a vector — and since the runner ends where they began, displacement is $0$ m. Collapsing the two into a single value (either $400$ m or $0$ m) treats them as the same quantity; using path length for displacement treats a vector quantity as if it were a scalar.</p>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="item">
+      <div class="item-number">Q3</div>
+      <div class="item-body">
+        <p class="stem">Two runners both finish a $100$ m race in $10$ s. Runner A ran east; Runner B ran west. Which of the following is true?</p>
+        <ol class="choices">
+          <li class="choice"><span class="mark"></span><span class="letter">A.</span><span class="choice-text">Their displacements are identical.</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">B.</span><span class="choice-text">They had equal speeds and equal velocities.</span></li>
+<li class="choice is-correct"><span class="mark">✓</span><span class="letter">C.</span><span class="choice-text">Their speeds were equal, but their velocities were opposite.</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">D.</span><span class="choice-text">Their velocities were scalars.</span></li>
+        </ol>
+        <div class="explanation">
+          <div class="explanation-label">Explanation</div>
+          <p>Both runners cover the same distance in the same time, so $\text{speed} = \dfrac{\text{distance}}{\text{time}} = 10$ m/s for each. Velocity includes direction, and since the runners went opposite ways, their velocities are equal in magnitude but opposite in sign — not scalars, not equal.</p>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="item">
+      <div class="item-number">Q4</div>
+      <div class="item-body">
+        <p class="stem">Which of the following is a valid vector quantity?</p>
+        <ol class="choices">
+          <li class="choice is-correct"><span class="mark">✓</span><span class="letter">A.</span><span class="choice-text">$3$ m/s toward the left</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">B.</span><span class="choice-text">$10$ kg</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">C.</span><span class="choice-text">$5$ m</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">D.</span><span class="choice-text">$12$ s</span></li>
+        </ol>
+        <div class="explanation">
+          <div class="explanation-label">Explanation</div>
+          <p>A vector quantity requires both magnitude and direction. Only the first choice specifies both: $3$ m/s gives the magnitude and 'toward the left' gives the direction. Mass, length, and time are scalar quantities — magnitude only.</p>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="item">
+      <div class="item-number">Q5</div>
+      <div class="item-body">
+        <p class="stem">Two cars drive on a highway at the same speed. Which statement must be true?</p>
+        <ol class="choices">
+          <li class="choice"><span class="mark"></span><span class="letter">A.</span><span class="choice-text">They must have the same velocity.</span></li>
+<li class="choice is-correct"><span class="mark">✓</span><span class="letter">B.</span><span class="choice-text">They might be traveling in different directions.</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">C.</span><span class="choice-text">They must be traveling in the same direction.</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">D.</span><span class="choice-text">They must have the same displacement after the same time.</span></li>
+        </ol>
+        <div class="explanation">
+          <div class="explanation-label">Explanation</div>
+          <p>Speed is a scalar — magnitude only. Two cars with equal speeds may still travel in different directions, which would give them different velocities (vectors) and different displacements (vectors). Equal scalars do not force the corresponding vectors to be equal.</p>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="item">
+      <div class="item-number">Q6</div>
+      <div class="item-body">
+        <p class="stem">A car moves with velocity $v = -5$ m/s along a straight road. What is the car's speed?</p>
+        <ol class="choices">
+          <li class="choice is-correct"><span class="mark">✓</span><span class="letter">A.</span><span class="choice-text">$5$ m/s, because speed is the magnitude of velocity.</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">B.</span><span class="choice-text">$-5$ m/s, because speed equals velocity.</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">C.</span><span class="choice-text">$0$ m/s, because a negative velocity cancels the speed.</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">D.</span><span class="choice-text">It depends on which direction is chosen as positive.</span></li>
+        </ol>
+        <div class="explanation">
+          <div class="explanation-label">Explanation</div>
+          <p>Speed is a scalar defined as the magnitude of the velocity vector: $\text{speed} = |\vec{v}|$. The sign of $v$ encodes direction, not magnitude, so the speed is $|-5| = 5$ m/s regardless of which direction is called positive. The sign doesn't reduce or cancel the speed — it only tells you which way the car is going.</p>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="item">
+      <div class="item-number">Q7</div>
+      <div class="item-body">
+        <p class="stem">Which expression correctly gives the scalar speed corresponding to a velocity vector $\vec{v}$?</p>
+        <ol class="choices">
+          <li class="choice"><span class="mark"></span><span class="letter">A.</span><span class="choice-text">$\vec{v}$</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">B.</span><span class="choice-text">$-\vec{v}$</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">C.</span><span class="choice-text">$\vec{v}^{\,2}$</span></li>
+<li class="choice is-correct"><span class="mark">✓</span><span class="letter">D.</span><span class="choice-text">$|\vec{v}|$</span></li>
+        </ol>
+        <div class="explanation">
+          <div class="explanation-label">Explanation</div>
+          <p>Speed is defined as the magnitude of velocity: $\text{speed} = |\vec{v}|$. Using $\vec{v}$ directly treats velocity as if it were already a scalar; $\vec{v}^{\,2}$ gives a different quantity (and still isn't a scalar speed); $-\vec{v}$ flips the direction but is still a vector, not a magnitude.</p>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="item">
+      <div class="item-number">Q8</div>
+      <div class="item-body">
+        <p class="stem">An object moves in a circle at constant speed. Which statement is true about its velocity?</p>
+        <ol class="choices">
+          <li class="choice"><span class="mark"></span><span class="letter">A.</span><span class="choice-text">The velocity is constant.</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">B.</span><span class="choice-text">The velocity is positive throughout the motion.</span></li>
+<li class="choice is-correct"><span class="mark">✓</span><span class="letter">C.</span><span class="choice-text">The direction of the velocity is changing.</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">D.</span><span class="choice-text">Velocity is a scalar.</span></li>
+        </ol>
+        <div class="explanation">
+          <div class="explanation-label">Explanation</div>
+          <p>Velocity is a vector with magnitude (speed) and direction. In uniform circular motion the magnitude is constant, but the direction continually changes — so the velocity itself is not constant. 'Positive throughout' is meaningless for a vector that has no single coordinate axis.</p>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="item">
+      <div class="item-number">Q9</div>
+      <div class="item-body">
+        <p class="stem">Which statement about scalar and vector quantities is correct?</p>
+        <ol class="choices">
+          <li class="choice is-correct"><span class="mark">✓</span><span class="letter">A.</span><span class="choice-text">A scalar has magnitude only; a vector has both magnitude and direction.</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">B.</span><span class="choice-text">Both scalars and vectors require a magnitude and a direction to be complete.</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">C.</span><span class="choice-text">A scalar has a direction, but a vector does not.</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">D.</span><span class="choice-text">Any physical quantity expressed with a number and a unit is a vector.</span></li>
+        </ol>
+        <div class="explanation">
+          <div class="explanation-label">Explanation</div>
+          <p>Scalars are fully described by a magnitude (with units). Vectors additionally require a direction. Treating the two as interchangeable — by giving scalars a direction, requiring direction for scalars, or calling every numerical quantity a vector — misses the defining structural difference.</p>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="item">
+      <div class="item-number">Q10</div>
+      <div class="item-body">
+        <p class="stem">Which of the following correctly distinguishes a scalar quantity from its vector counterpart?</p>
+        <ol class="choices">
+          <li class="choice"><span class="mark"></span><span class="letter">A.</span><span class="choice-text">Displacement is equal to the total path length.</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">B.</span><span class="choice-text">A scalar is direction-sensitive.</span></li>
+<li class="choice"><span class="mark"></span><span class="letter">C.</span><span class="choice-text">Distance includes direction.</span></li>
+<li class="choice is-correct"><span class="mark">✓</span><span class="letter">D.</span><span class="choice-text">Speed is the magnitude of velocity: $\text{speed} = |\vec{v}|$.</span></li>
+        </ol>
+        <div class="explanation">
+          <div class="explanation-label">Explanation</div>
+          <p>Scalars have magnitude only; their vector counterparts add a direction. Speed and velocity are paired this way — speed is the magnitude of velocity. Distance and displacement pair analogously: distance is total path length (scalar) and displacement is net change in position (vector).</p>
+        </div>
+      </div>
+    </article>
+    
+      </div>
+    </section>
+    
+
+    <footer class="doc-foot">
+      Generated from project CSVs. PH codes reference the shared misconception taxonomy; hover any code chip for its name.
+    </footer>
+  </div>
+</body>
+</html>
